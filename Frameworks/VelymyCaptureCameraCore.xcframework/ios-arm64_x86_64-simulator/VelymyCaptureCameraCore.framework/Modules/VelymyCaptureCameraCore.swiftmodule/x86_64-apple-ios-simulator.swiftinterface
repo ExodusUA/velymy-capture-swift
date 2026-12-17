@@ -1,0 +1,132 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.4 effective-5.10 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
+// swift-module-flags: -target x86_64-apple-ios16.4-simulator -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name VelymyCaptureCameraCore
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.4
+@preconcurrency import AVFoundation
+import AudioToolbox
+import CoreGraphics
+import CoreImage
+import CoreMedia
+import CoreMotion
+import CoreVideo
+import Foundation
+import ImageIO
+import Swift
+import UIKit
+@preconcurrency import Vision
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+extension VelymyCaptureCameraCore::CaptureCameraSession {
+  final public func getControls() async throws -> VelymyCaptureCameraCore::CaptureCameraControlState
+  final public func setZoom(_ zoom: Swift::Double) async throws -> VelymyCaptureCameraCore::CaptureCameraControlState
+  final public func setTorch(_ enabled: Swift::Bool) async throws -> VelymyCaptureCameraCore::CaptureCameraControlState
+  final public func setTorchMode(_ mode: AVFoundation::AVCaptureDevice.AVFoundation::TorchMode) async throws -> VelymyCaptureCameraCore::CaptureCameraControlState
+  final public func selectCamera(_ selection: VelymyCaptureCameraCore::CaptureCameraSelection) async throws -> VelymyCaptureCameraCore::CaptureCameraControlState
+}
+public enum CaptureCameraFacing : Swift::String, Swift::Sendable {
+  case back, front
+  public init?(rawValue: Swift::String)
+  public typealias RawValue = Swift::String
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public struct CaptureCameraSelection : Swift::Sendable {
+  public var facing: VelymyCaptureCameraCore::CaptureCameraFacing
+  public var lensID: Swift::String?
+  public init(facing: VelymyCaptureCameraCore::CaptureCameraFacing = .back, lensID: Swift::String? = nil)
+}
+public struct CaptureCameraControls : Swift::Sendable {
+  public var selection: VelymyCaptureCameraCore::CaptureCameraSelection
+  public var zoom: Swift::Double
+  public var torch: Swift::Bool
+  public init(selection: VelymyCaptureCameraCore::CaptureCameraSelection = .init(), zoom: Swift::Double = 0, torch: Swift::Bool = false)
+}
+public struct CaptureCameraLens : Swift::Sendable {
+  public let id: Swift::String
+  public let name: Swift::String
+  public var event: [Swift::String : Any] {
+    get
+  }
+}
+public struct CaptureCameraControlState : Swift::Sendable {
+  public let facing: VelymyCaptureCameraCore::CaptureCameraFacing
+  public let lensID: Swift::String
+  public let zoom: Swift::Double
+  public let zoomFactor: Swift::Double
+  public let torch: Swift::Bool
+  public let torchAuto: Swift::Bool
+  public let torchAutoAvailable: Swift::Bool
+  public let torchAvailable: Swift::Bool
+  public let availableLenses: [VelymyCaptureCameraCore::CaptureCameraLens]
+  public var event: [Swift::String : Any] {
+    get
+  }
+}
+extension VelymyCaptureCameraCore::CaptureCameraSession {
+  final public func capturePhoto(options: VelymyCaptureCameraCore::CaptureCameraPhotoOptions = .init()) async throws -> VelymyCaptureCameraCore::CaptureCameraPhoto
+}
+final public class CaptureCameraSession : @unchecked Swift::Sendable {
+  public init(outputDirectory: Foundation::URL? = nil, onSubjectChanged: @escaping ([Swift::String : Any]) -> Swift::Void = { _ in }, onFailure: @escaping (VelymyCaptureCameraCore::CaptureCameraError) -> Swift::Void = { _ in })
+  @_Concurrency::MainActor final public func makePreviewLayer() -> AVFoundation::AVCaptureVideoPreviewLayer
+  final public func preparedDevice() async throws -> AVFoundation::AVCaptureDevice
+  final public func prepare(photosDuringVideo: Swift::Bool = true, controls: VelymyCaptureCameraCore::CaptureCameraControls = .init()) async throws -> VelymyCaptureCameraCore::CaptureCameraCapabilities
+  final public func record(maximumDurationSeconds: Swift::Int = CaptureCameraProfile.maximumDurationSeconds) async throws -> Foundation::URL
+  final public func stopRecording()
+  final public func updateAnalysisRotation(angle: CoreFoundation::CGFloat, deviceID: Swift::String)
+  final public func close() async
+  @objc deinit
+}
+public enum CaptureCameraProfile {
+  public static let identifier: Swift::String
+  public static let videoBitrate: Swift::Int
+  public static let videoFramesPerSecond: Swift::Int32
+  public static let maximumDurationSeconds: Swift::Int
+  public static let photoMaximumLongEdge: Swift::Int
+  public static let jpegQuality: Swift::Double
+}
+public struct CaptureCameraCapabilities : Swift::Sendable {
+  public let primaryVideoProfile: Swift::Bool
+  public let photosDuringVideo: Swift::Bool
+  public let subjectTracking: Swift::Bool
+  public let precisePhotoVideoOffsets: Swift::Bool
+}
+public enum CaptureCameraError : Swift::String, Swift::Error, Swift::Sendable {
+  case missingPermissionDescription, cameraPermissionDenied, microphonePermissionDenied
+  case cameraUnavailable, unsupportedConfiguration, invalidState, closed
+  case interrupted, runtimeFailure, recordingFailed, photoFailed, fileWriteFailed
+  case invalidControls, controlBusy
+  public init?(rawValue: Swift::String)
+  public typealias RawValue = Swift::String
+  public var rawValue: Swift::String {
+    get
+  }
+}
+public struct CaptureCameraPhotoOptions : Swift::Sendable {
+  public var requireTrackedSubject: Swift::Bool
+  public var preferQuickCapture: Swift::Bool
+  public var retainRejectedPhoto: Swift::Bool
+  public var includeExif: Swift::Bool
+  public var diagnosticCaptureId: Swift::String?
+  public init()
+}
+public struct CaptureCameraPhoto : @unchecked Swift::Sendable {
+  public let url: Foundation::URL?
+  public let width: Swift::Int
+  public let height: Swift::Int
+  public let skipReason: Swift::String?
+  public let qualityRejection: Swift::String?
+  public let videoOffsetMs: Swift::Int?
+  public let exif: [Swift::String : Any]?
+  public let diagnostics: [Swift::String : Any]
+  public var event: [Swift::String : Any] {
+    get
+  }
+}
+extension VelymyCaptureCameraCore::CaptureCameraFacing : Swift::Equatable {}
+extension VelymyCaptureCameraCore::CaptureCameraFacing : Swift::Hashable {}
+extension VelymyCaptureCameraCore::CaptureCameraFacing : Swift::RawRepresentable {}
+extension VelymyCaptureCameraCore::CaptureCameraError : Swift::Equatable {}
+extension VelymyCaptureCameraCore::CaptureCameraError : Swift::Hashable {}
+extension VelymyCaptureCameraCore::CaptureCameraError : Swift::RawRepresentable {}
