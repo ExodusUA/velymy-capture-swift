@@ -1,4 +1,4 @@
-/* Ionicons glyph outlines extracted from the same font used by Velymy App.
+/* Ionicons 8.0.8 SVG paths and 8.0.13 font glyphs.
 
 The MIT License (MIT)
 
@@ -28,17 +28,6 @@ enum NativeCaptureGlyph: String {
   case close, arrow, back, check, flip, leaf, camera, video, retry, image, chevron, alert, price, edit, reader, eye
   case cameraClose, help, tasks, trash, add, bookmark, reorder, search
 
-  static let outlines: [Self: String] = [
-    .add: "M12 5 V19 M5 12 H19",
-    .bookmark: "M6 4 H18 V21 L12 17 L6 21 Z",
-    .reorder: "M4 7 H20 M4 12 H20 M4 17 H20",
-    .search: "M16 16 L21 21 M18 10.5 Q18 18 10.5 18 Q3 18 3 10.5 Q3 3 10.5 3 Q18 3 18 10.5 Z",
-    .cameraClose: "M3 3 L21 21 M21 3 L3 21",
-    .help: "M9 9 Q9 6 12 6 Q15 6 15 9 Q15 11 13 12 Q12 13 12 14 M12 17 L12 17.1",
-    .tasks: "M3 9 V3 H9 M19 3 H25 V9 M25 19 V25 H19 M9 25 H3 V19 M14 7 L21 11 V19 L14 23 L7 19 V11 Z M7 11 L14 15 L21 11 M14 15 V23 M10.5 9 L17.5 13",
-    .trash: "M4 6 H20 M9 6 V4 H15 V6 M6 6 L7 20 H17 L18 6 M10 10 V16 M14 10 V16",
-  ]
-
   private static let filled: [Self: String] = [
     .close: "M138 319Q138 319 138 319Q143 321 150 319Q153 317 205 266Q205 266 256 215L308 266Q350 309 357.0 315.0Q364 321 371 320Q379 318 383 310Q385 304 383 298Q381 295 330 243Q330 243 279 192L330 141Q381 89 383 86Q387 77 379 69Q372 61 362 65Q359 67 307 118Q307 118 256 169L205 118Q153 67 150 65Q141 61 133 69Q125 76 129 86Q131 89 182 141Q182 141 233 192L182 243Q131 295 129 298Q124 312 138 319Z",
     .arrow: "M262 359Q262 359 262 359Q270 361 279 357Q283 355 357.5 280.0Q432 205 434.0 200.0Q436 195 436 191Q435 183 426.0 173.0Q417 163 356 103Q281 28 276.0 26.0Q271 24 268 24Q260 24 253 30Q240 40 245 56Q247 60 300.0 113.5Q353 167 353.0 167.5Q353 168 223 168Q223 168 93 169L90 171Q82 174 79 181Q74 190 77.0 199.5Q80 209 89 213Q89 213 93 215L224 216H354L301 270Q247 323 246 327Q242 337 246.5 346.5Q251 356 262 359Z",
@@ -58,7 +47,36 @@ enum NativeCaptureGlyph: String {
     .eye: "M230 350Q263 354 299 348Q352 338 401.5 303.0Q451 268 486 216Q495 203 495 192Q495 184 492 177Q485 164 466.0 141.0Q447 118 430 103Q361 42 280 33Q271 32 255.5 32.0Q240 32 231 33Q146 43 77 107Q48 134 26 168Q16 182 16 193Q17 204 30 221Q48 246 69 266Q106 303 146 324Q187 345 230 350ZM271 319Q220 323 171 301Q129 281 91 243Q72 224 55 202L48 192L52 185Q98 118 162 87Q180 78 196 73Q246 58 297 68Q378 85 440 159Q463 187 463 192Q463 194 451 210Q415 258 368.0 286.5Q321 315 271 319ZM241 287Q244 287 258.5 287.0Q273 287 281 285Q309 277 329 255Q346 235 351 207Q354 191 350 175Q345 145 324.0 124.0Q303 103 273 98Q257 94 241 97Q205 103 182.5 130.0Q160 157 160 192Q160 215 170 234Q192 278 241 287ZM274 253Q274 253 274 253Q259 258 245 255Q227 252 213.5 240.0Q200 228 195 210Q193 204 193.0 192.0Q193 180 195 174Q205 141 238 130Q256 125 274 130Q307 141 317 174Q319 180 319.0 192.0Q319 204 317 210Q307 244 274 253Z",
   ]
 
-  static let shapes = filled.merging(outlines) { old, _ in old }.mapValues(makePath)
+  static let shapes: [Self: Path] = {
+    func stroke(_ data: String, width: CGFloat) -> Path {
+      makePath(data).strokedPath(StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
+    }
+
+    // Convert font coordinates to the same 512 × 512 viewport as the SVGs.
+    let transform = CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: 454)
+    let font = filled.mapValues { makePath($0).applying(transform) }
+    let svg: [Self: Path] = [
+      .add: stroke("M256 112V400M400 256H112", width: 32),
+      .bookmark: stroke("M352 48H160C133.49 48 112 69.49 112 96V464L256 336L400 464V96C400 69.49 378.51 48 352 48", width: 32),
+      .reorder: stroke("M96 256H416M96 176H416M96 336H416", width: 32),
+      .search: stroke("M221.09 64C134.332 64 64 134.332 64 221.09C64 307.848 134.332 378.18 221.09 378.18C307.848 378.18 378.18 307.848 378.18 221.09C378.174 134.334 307.846 64.006 221.09 64ZM338.29 338.29L448 448", width: 32),
+      .cameraClose: stroke("M368 368L144 144M368 144L144 368", width: 32),
+      .help: Path { path in
+        path.addPath(makePath("M230 348C230 359.046 238.954 368 250 368C261.046 368 270 359.046 270 348C270 336.954 261.046 328 250 328C238.954 328 230 336.954 230 348Z"))
+        path.addPath(stroke("M200 202.29C200 202.29 200.84 184.79 219.57 169.72C230.68 160.77 244 158.18 256 158C266.93 157.86 276.69 159.67 282.53 162.45C292.53 167.21 312 178.83 312 203.54C312 229.54 295 241.35 275.63 254.34C256.26 267.33 251 281.43 251 296", width: 28))
+        path.addPath(stroke("M256 80C158.798 80 80 158.798 80 256C80 353.202 158.798 432 256 432C353.202 432 432 353.202 432 256C432 158.798 353.202 80 256 80Z", width: 32))
+      },
+      // Ionicons scan-outline with cube-outline centered at 64% scale.
+      .tasks: stroke(
+        "M336 448H392C422.928 448 448 422.928 448 392V336M448 176V120C448 89.072 422.928 64 392 64H336M176 448H120C89.072 448 64 422.928 64 392V336M64 176V120C64 89.072 89.072 64 120 64H176" +
+        "M378.88 310.637V201.35C378.871 194.072 375 187.344 368.71 183.68L271.43 127.066C261.889 121.511 250.098 121.511 240.557 127.066L143.29 183.68C137 187.344 133.129 194.072 133.12 201.35V310.637C133.124 317.92 136.997 324.653 143.29 328.32L240.57 384.934C250.113 390.481 261.899 390.481 271.443 384.934L368.723 328.32C375.011 324.65 378.878 317.918 378.88 310.637" +
+        "M136.32 190.714L256 261.114L375.68 190.714M256 389.114V261.114",
+        width: 32
+      ),
+      .trash: stroke("M112 112L132 432C132.95 450.49 146.4 464 164 464H348C365.67 464 378.87 450.49 380 432L400 112M80 112H432M192 112V72H192C191.981 65.629 194.504 59.514 199.009 55.009C203.514 50.504 209.629 47.981 216 48H296C302.371 47.981 308.486 50.504 312.991 55.009C317.496 59.514 320.019 65.629 320 72H320V112M256 176V400M184 176L192 400M328 176L320 400", width: 32),
+    ]
+    return font.merging(svg) { _, path in path }
+  }()
 
   // The SDK glyphs use only absolute commands and place one point per command.
   private static func makePath(_ definition: String) -> Path {
@@ -80,6 +98,11 @@ enum NativeCaptureGlyph: String {
       case "L": point = position(); path.addLine(to: point)
       case "H": point.x = number(); path.addLine(to: point)
       case "V": point.y = number(); path.addLine(to: point)
+      case "C":
+        let first = position()
+        let second = position()
+        point = position()
+        path.addCurve(to: point, control1: first, control2: second)
       case "Q":
         let control = position()
         point = position()
@@ -99,17 +122,9 @@ struct NativeCaptureIcon: View {
 
   var body: some View {
     Canvas { context, frame in
-      guard var shape = NativeCaptureGlyph.shapes[glyph] else { return }
-      if NativeCaptureGlyph.outlines[glyph] != nil {
-        let scale = frame.width / (glyph == .tasks ? 28 : 24)
-        if glyph == .help { shape.addEllipse(in: CGRect(x: 3, y: 3, width: 18, height: 18)) }
-        context.stroke(shape.applying(CGAffineTransform(scaleX: scale, y: scale)), with: .color(color),
-                       style: StrokeStyle(lineWidth: 1.7 * scale, lineCap: .round, lineJoin: .round))
-      } else {
-        let scale = frame.width / 512
-        let transform = CGAffineTransform(a: scale, b: 0, c: 0, d: -scale, tx: 0, ty: 454 * scale)
-        context.fill(shape.applying(transform), with: .color(color))
-      }
+      guard let shape = NativeCaptureGlyph.shapes[glyph] else { return }
+      let scale = frame.width / 512
+      context.fill(shape.applying(CGAffineTransform(scaleX: scale, y: scale)), with: .color(color))
     }
     .frame(width: size, height: size)
     .accessibilityHidden(true)

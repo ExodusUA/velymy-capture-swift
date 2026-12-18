@@ -22,7 +22,8 @@ public struct VelymyCaptureTasksView: View {
   }
 
   public var body: some View {
-    Group {
+    ZStack(alignment: .top) {
+      NativeCaptureStyle.surface.ignoresSafeArea()
       if let task = queue.tasks.first(where: { $0.id == selected }) {
         detail(task)
       } else {
@@ -37,7 +38,6 @@ public struct VelymyCaptureTasksView: View {
       }
     }
     .foregroundStyle(NativeCaptureStyle.foreground)
-    .background(NativeCaptureStyle.canvas.ignoresSafeArea())
     .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: selected)
     .animation(reduceMotion ? nil : .easeInOut(duration: 0.2), value: pendingDiscard?.id)
     .onAppear { queue.start() }
@@ -67,6 +67,7 @@ public struct VelymyCaptureTasksView: View {
         }
         .padding(.horizontal, 28)
         .padding(.bottom, 48)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
       } else {
         List {
           if discardFailed {

@@ -1,10 +1,41 @@
-Velymy Proprietary License — Capture SDK for Swift
+# Velymy Capture SDK Proprietary License
 
-Copyright (c) 2026 Velymy UAB. All rights reserved.
+## Copyright and ownership
 
-Use and distribution of the Velymy-owned portions of this SDK are governed
-by the applicable written agreement with Velymy UAB. Velymy UAB reserves
-all rights except those expressly granted by that agreement or applicable law.
+Copyright © 2026 Laurynas Kaulinis. All rights reserved.
 
-Third-party components remain subject to their own terms. See
-THIRD_PARTY_NOTICES.md and LICENSES/.
+The Velymy Capture SDK, other than third-party components, including its source code, binaries, documentation and assets (the “SDK”), is the work of Laurynas Kaulinis (the “Owner”). UAB „Velymy“, legal entity code 308185493 (the “Company”), uses the SDK and grants sublicenses to it under a license granted by the Owner. The Owner retains all copyright in the SDK.
+
+## Scope
+
+This License applies to the SDK as identified in the applicable distribution. “Partner Agreement” means a written agreement with the Company that authorizes the recipient to integrate or distribute the SDK.
+
+If you do not have a Partner Agreement, this License grants you no right to use, copy, integrate or distribute the SDK.
+
+## License grant
+
+Subject to this License and the Partner Agreement, the Company grants the authorized recipient a non-exclusive and non-transferable sublicense, for the term, territories, products and uses specified in the Partner Agreement, to copy the SDK for integration, development and testing and to integrate it into the recipient’s authorized applications.
+
+Where the Partner Agreement expressly authorizes distribution, the recipient may distribute the SDK in compiled or otherwise approved form solely as part of those applications. The right to distribute the integrated application does not permit the recipient to distribute standalone SDK packages, source files or development interfaces, except as expressly authorized in writing. All rights not expressly granted are reserved by the Owner and the Company.
+
+## Third-party components
+
+**Third-party components are excluded from this License.** Each third-party component, including modified or adapted third-party material and third-party software obtained separately by the integrating application, remains subject to its own applicable license or terms. The applicable terms govern that component and take precedence over this License and the Partner Agreement to the extent of a conflict concerning that component.
+
+Neither the Owner nor the Company grants or sublicenses third-party rights under this License. Preserve the required third-party copyright notices, attributions and license texts when distributing an integrated application. Consult THIRD_PARTY_NOTICES.md and the corresponding license files delivered with the SDK.
+
+## Restrictions and mandatory rights
+
+Except as authorized in the Partner Agreement or permitted by law, the recipient must preserve the copyright and other notices of the Owner and the Company and may not sell, sublicense, mirror, publish or otherwise redistribute any standalone SDK component. The recipient may not reverse engineer, decompile or disassemble the SDK, except to the extent that applicable law expressly permits this despite this restriction. This License does not restrict mandatory rights or rights granted under a third-party component’s own terms.
+
+## Warranty and liability
+
+Except as expressly provided in the Partner Agreement, the SDK is provided “as is”, without warranties of any kind, to the maximum extent permitted by applicable law. The applicable Partner Agreement governs support, warranties, liability, duration, termination and post-termination rights for authorized applications. Mandatory statutory rights continue to apply.
+
+## Termination
+
+If distribution authorization expires or terminates, the recipient must cease further use and distribution of the SDK to the extent required by the Partner Agreement.
+
+## Governing law
+
+This License is governed by the laws of the Republic of Lithuania. Disputes shall be resolved by the competent courts of the Republic of Lithuania, unless the Partner Agreement provides otherwise.
